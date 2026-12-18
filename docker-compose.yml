@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: postgres-db
+    # Local development only. Set the actual PostgreSQL connection details and credentials during deployment.
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: database
+    ports:
+      - "127.0.0.1:5555:5432"
+    volumes:
+      - postgres-data-18:/var/lib/postgresql
+      - ./init-db:/docker-entrypoint-initdb.d
+
+volumes:
+  postgres-data-18:
